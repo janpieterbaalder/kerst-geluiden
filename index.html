@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kerst hoorspel geluiden</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1630">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kerstgeluiden">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rustig en teder, een hulpmiddel dat je in het halfdonker met één duim bedient.
+   IDEA: het regieboek van een hoorspel: elke regel een cue, in de volgorde van het verhaal.
+   PICTURE: de knoppenlijst zelf, onder een nachtlucht met één gouden ster.
+   COLOUR and TYPE: nachtblauw met kaarsgoud en strogeel; Nunito, rond en goed leesbaar.
+   LAYOUT: één kolom, grote knoppen, onderaan een vaste balk met Stop en volume. */
+:root{color-scheme:dark;--bg:#0b1630;--bg2:#13234a;--ink:#f4efe2;--soft:#b9c2d8;--gold:#f2c35b;--gold2:#ffdf91;--line:rgba(244,239,226,.14);--card:rgba(255,255,255,.055)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;
+  background:radial-gradient(1px 1px at 12% 8%,#fff8 50%,transparent),radial-gradient(1px 1px at 78% 5%,#fff7 50%,transparent),radial-gradient(1.5px 1.5px at 64% 14%,#fff6 50%,transparent),radial-gradient(1px 1px at 32% 18%,#fff5 50%,transparent),radial-gradient(1px 1px at 90% 22%,#fff6 50%,transparent),linear-gradient(180deg,var(--bg2) 0,var(--bg) 340px) fixed}
+header{padding:calc(22px + env(safe-area-inset-top)) max(5vw,18px) 6px;max-width:720px;margin:0 auto;display:flex;gap:14px;align-items:center}
+header svg{flex:none;width:46px;height:46px;filter:drop-shadow(0 0 12px #f2c35b88)}
+h1{font-size:clamp(24px,6vw,32px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+.sub{margin:4px 0 0;color:var(--soft);font-size:14px}
+main{max-width:720px;margin:0 auto;padding:6px max(5vw,14px) calc(130px + env(safe-area-inset-bottom))}
+.status{margin:10px 0 4px;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--soft)}
+.status b{color:var(--ink)}
+.bar{height:4px;border-radius:2px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+h2{font-size:17px;font-weight:800;margin:26px 2px 10px;color:var(--gold2)}
+.cues{display:grid;gap:10px}
+.cue{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:76px;padding:12px 14px 12px 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow:hidden;--p:0}
+.cue::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f2c35b40,#f2c35b26);transform-origin:left;transform:scaleX(var(--p));pointer-events:none}
+.cue>*{position:relative}
+.cue:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.nr{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#ffffff14;border:2px solid #f2c35b66;font-weight:800;font-size:21px;color:var(--gold2)}
+.lbl{font-weight:800;font-size:18px;line-height:1.2}
+.hint{display:block;color:var(--soft);font-size:13.5px;font-weight:500;margin-top:3px}
+.dur{font-size:13px;color:var(--soft);white-space:nowrap}
+.cue.next{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 22px #f2c35b40}
+.cue.next .nr{background:var(--gold);color:#1b1606;border-color:var(--gold)}
+.cue.done:not(.play) .nr{border-color:#ffffff30;color:var(--soft)}
+.cue.done:not(.play):not(.next){opacity:.72}
+.cue.play{border-color:var(--gold2);background:#f2c35b1a}
+.cue.play .nr{background:var(--gold2);color:#1b1606;border-color:var(--gold2)}
+.cue.play .dur::before{content:"■ ";color:var(--gold2)}
+.cue.loop.play .nr{animation:glow 1.6s ease-in-out infinite}
+.cue.err{border-color:#ff8a7a}
+@keyframes glow{50%{box-shadow:0 0 0 8px #ffdf9133}}
+@media (prefers-reduced-motion:reduce){.cue.loop.play .nr{animation:none}.bar i{transition:none}}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:12px max(5vw,14px) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#0b163000,#0b1630f0 28%);}
+.dock>div{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.stop{flex:none;min-height:56px;padding:0 22px;border-radius:14px;border:0;background:#e9604f;color:#fff;font:800 18px Nunito,system-ui,sans-serif;touch-action:manipulation;cursor:pointer}
+.stop:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.vol{flex:1;display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--soft)}
+input[type=range]{width:100%;height:44px;accent-color:var(--gold)}
+.foot{margin-top:30px;color:var(--soft);font-size:14px}
+.off{display:block;margin-top:8px;font-size:14px;color:var(--soft)}
+.off.ok{color:#9be0a8;font-weight:700}
+.install{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.install b{color:var(--ink)}
+.foot button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Nunito,system-ui,sans-serif;cursor:pointer}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;display:flex;align-items:center}
+details ul{padding-left:18px;margin:6px 0}
+details li{margin:4px 0;overflow-wrap:anywhere}
+details a{color:var(--gold2)}
+@media(max-width:380px){.cue{grid-template-columns:44px minmax(0,1fr) auto;gap:10px}.nr{width:44px;height:44px;font-size:18px}.lbl{font-size:16.5px}}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 58 40 96 50 58 60 50 96 42 60 4 50 42 40Z" fill="#f2c35b"/><path d="M50 22 54 46 78 50 54 54 50 78 46 54 22 50 46 46Z" fill="#fff4cf"/></svg>
+  <div>
+    <h1>Kerst hoorspel: geluiden</h1>
+    <p class="sub">Wie komt er in de stal? Tik een knop om het geluid te laten horen. Nog een keer tikken stopt het zachtjes.</p>
+  </div>
+</header>
+<main>
+  <div class="status" id="status" role="status"><span id="stxt">Geluiden laden…</span><div class="bar"><i id="sbar"></i></div><span class="off" id="off" hidden></span></div>
+  <div id="list"></div>
+  <div class="foot">
+    <p>De gouden knop is het volgende geluid in het verhaal. Op een iPhone: zet de stille modus uit en het volume omhoog.</p>
+    <p class="install"><b>Zonder internet gebruiken?</b> Zet deze pagina één keer als app op je beginscherm, met internet aan.
+      iPhone: in Safari op de deelknop tikken en dan <i>Zet op beginscherm</i>.
+      Android: in Chrome op de drie puntjes tikken en dan <i>Toevoegen aan startscherm</i> of <i>App installeren</i>.
+      Open de app daarna één keer; als er ‘Klaar voor gebruik zonder internet’ staat, werkt hij ook in vliegtuigmodus.</p>
+    <button type="button" id="reset">Opnieuw beginnen bij 1</button>
+    <details>
+      <summary>Bronnen van de geluiden</summary>
+      <p>Echte opnames van Freesound.org, ingekort, met zachte in- en uitfades en even hard gemaakt. Vrij te gebruiken (CC0), behalve waar een andere licentie staat.</p>
+      <ul id="credits"></ul>
+    </details>
+  </div>
+</main>
+<div class="dock"><div>
+  <button type="button" class="stop" id="stopall">Stop alles</button>
+  <label class="vol" for="vol">Volume<input type="range" id="vol" min="0" max="100" value="85"></label>
+</div></div>
+
+<script>
+{
+const SOUNDS = {
+  wind:{f:"wind.mp3",t:"Soft Wind",a:"florianreichelt",id:459977},
+  koe:{f:"koe.mp3",t:"Cow moos",a:"JosephSardin",id:177253},
+  ezel:{f:"ezel.mp3",t:"Donkey braying loud with distant village atmosphere",a:"felix.blume",id:705300},
+  hoeven:{f:"hoeven.mp3",t:"G38-10 Horse Walks on Pavement",a:"craigsmith",id:437103},
+  baby:{f:"baby.mp3",t:"Baby Noises3 (3 month old)",a:"mushroomjesus",id:146926},
+  stro:{f:"stro.mp3",t:"SFX-Dry Grass, Hay, Movement",a:"soundandmelodies",id:776155},
+  klop:{f:"klop.mp3",t:"Knock on the door",a:"HunteR4708",id:256513},
+  deur:{f:"deur.mp3",t:"Old Creaky Door 2",a:"(verwijderde gebruiker)",id:383816},
+  schapen:{f:"schapen.mp3",t:"Sheep bleating",a:"zachrau",id:362283},
+  vuur:{f:"vuur.wav",t:"fire ambience, flames, crackles, pops, burning",a:"ahriik",id:508110,loop:true},
+  harp:{f:"harp.mp3",t:"Good answer harp glissando",a:"oggraphics",id:610703},
+  koor:{f:"koor.mp3",t:"Church choir",a:"kirmm",id:503504},
+  belletjes:{f:"belletjes.mp3",t:"MUSCChim, CU_Bells, Camel, Ringing (Nicholas Judy)",a:"designerschoice",id:809025,lic:"CC BY 4.0; bewerkt: ingekort en een effect van ver weg naar dichtbij toegevoegd"},
+  kameel:{f:"kameel.mp3",t:"G12-05 Camel Grunt",a:"craigsmith",id:437937},
+  ster:{f:"ster.mp3",t:"PB Bar Chimes (long)",a:"petebuchwald",id:271355},
+  kistje:{f:"kistje.mp3",t:"Chest Opening",a:"spookymodem",id:202092},
+  muntjes:{f:"muntjes.mp3",t:"Coins Being Poured",a:"TheWoodlandNomad",id:363089},
+  lucifer:{f:"lucifer.mp3",t:"Match - Strike and Light 02",a:"JarredGibb",id:248236},
+  kurk:{f:"kurk.mp3",t:"Opening a bottle of wine",a:"13GPanska_Gorbusinova_Anna",id:377997},
+  muziekdoos:{f:"muziekdoos.mp3",t:"carillon sankyo (silent night)",a:"andreauomogatto",id:564586}
+};
+const PARTS = [
+  ["1. Het kindje",[
+    [1,"wind","Zachte wind","Buiten is het donker en koud."],
+    [2,"koe","Koe in de stal","Hoor je dat?"],
+    [3,"ezel","Ezel","Maar wat hoor ik nog meer?"],
+    [4,"hoeven","Hoeven van de ezel","…helemaal naar Betlehem."],
+    [5,"baby","Baby","En wat hoor je daar?"],
+    [6,"stro","Ritselend stro","…op het zachte stro."]]],
+  ["2. De herders",[
+    [7,"klop","Geklop op de deur","Hé, wat is dat?"],
+    [8,"deur","Deur gaat krakend open","Dan gaat de deur voorzichtig open."],
+    [10,"schapen","Tevreden schapen","Het wordt een gezellige boel in de stal."],
+    [11,"vuur","Knisperend kampvuur","Loopt door tot je weer tikt."],
+    [12,"harp","Harp: de engel","Er stond een engel voor ons!"],
+    [13,"koor","Engelenkoor","Ze zongen allemaal samen."]]],
+  ["3. De wijzen",[
+    [15,"belletjes","Kamelenbelletjes komen dichterbij","Maar dan… luister eens!"],
+    [16,"kameel","Kameel","Ze rijden op kamelen."],
+    [17,"ster","Twinkelende ster","Een grote, stralende ster."],
+    [18,"klop","Geklop op de deur","Hoor je dat?"],
+    [19,"deur","Deur gaat open","De deur gaat open."],
+    [20,"kistje","Kistje gaat open","Hij doet het deksel open."],
+    [21,"muntjes","Rinkelende muntjes","Het glimt en het blinkt."],
+    [22,"lucifer","Lucifer","Hij steekt het aan."],
+    [23,"kurk","Plop van de kurk","Hij haalt de kurk eraf."]]],
+  ["4. Wonderlijk",[
+    [24,"muziekdoos","Muziekdoosje: Stille nacht","Maria wiegt hem zachtjes in haar armen."]]]
+];
+const CUES = PARTS.flatMap(p => p[1]);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+$("list").innerHTML = PARTS.map(([title, cues]) =>
+  `<h2>${esc(title)}</h2><div class="cues">` + cues.map(([n, k, lbl, hint]) =>
+    `<button type="button" class="cue${SOUNDS[k].loop ? " loop" : ""}" id="c${n}" data-n="${n}" aria-pressed="false">
+      <span class="nr">${n}</span>
+      <span><span class="lbl">${esc(lbl)}</span><span class="hint">${esc(hint)}</span></span>
+      <span class="dur" id="d${n}">…</span></button>`).join("") + `</div>`).join("");
+
+$("credits").innerHTML = Object.values(SOUNDS).map(s =>
+  `<li><a href="https://freesound.org/s/${s.id}/">${esc(s.t)}</a> door ${esc(s.a)} (${esc(s.lic || "CC0")})</li>`).join("");
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("kerst-hoorspel-" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("kerst-hoorspel-" + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+const AC = window.AudioContext || window.webkitAudioContext;
+const ctx = new AC();
+const master = ctx.createGain();
+master.connect(ctx.destination);
+const setVol = v => { master.gain.setTargetAtTime((v / 100) ** 1.6, ctx.currentTime, 0.05); store.set("vol", v); };
+$("vol").value = store.get("vol", 85);
+setVol(+$("vol").value);
+$("vol").addEventListener("input", e => setVol(+e.target.value));
+
+const buffers = {};
+const playing = new Map();          // cue-nummer -> {src, g, t0, dur, loop}
+let done = new Set(store.get("done", []));
+let loaded = 0;
+const total = Object.keys(SOUNDS).length;
+
+function fmt(s) { return s >= 60 ? Math.floor(s / 60) + ":" + String(Math.round(s % 60)).padStart(2, "0") : Math.round(s) + " s"; }
+function status() {
+  $("sbar").style.width = (loaded / total * 100) + "%";
+  $("stxt").innerHTML = loaded < total ? `Geluiden laden… <b>${loaded} van ${total}</b>`
+    : `<b>Alle ${total} geluiden zijn geladen.</b> Je kunt beginnen.`;
+}
+async function load(key) {
+  const s = SOUNDS[key];
+  try {
+    const r = await fetch("geluiden/" + s.f);
+    if (!r.ok) throw new Error(r.status);
+    const data = await r.arrayBuffer();
+    buffers[key] = await new Promise((ok, no) => ctx.decodeAudioData(data, ok, no));
+    loaded++; status();
+    CUES.filter(c => c[1] === key).forEach(c => {
+      $("d" + c[0]).textContent = s.loop ? "loopt door" : fmt(buffers[key].duration);
+      $("c" + c[0]).classList.remove("err");
+    });
+  } catch (e) {
+    CUES.filter(c => c[1] === key).forEach(c => { $("d" + c[0]).textContent = "niet geladen"; $("c" + c[0]).classList.add("err"); });
+  }
+}
+status();
+(async () => { const keys = Object.keys(SOUNDS); for (let i = 0; i < keys.length; i += 4) await Promise.all(keys.slice(i, i + 4).map(load)); })();
+
+function markNext() {
+  let last = -1;
+  CUES.forEach((c, i) => { if (done.has(c[0])) last = Math.max(last, i); });
+  const nxt = CUES[last + 1];
+  document.querySelectorAll(".cue").forEach(b => {
+    const n = +b.dataset.n;
+    b.classList.toggle("done", done.has(n));
+    b.classList.toggle("next", !!nxt && nxt[0] === n);
+  });
+  return nxt;
+}
+
+function stop(n, fade = 0.6) {
+  const p = playing.get(n);
+  if (!p) return;
+  playing.delete(n);
+  const t = ctx.currentTime;
+  p.g.gain.cancelScheduledValues(t);
+  p.g.gain.setValueAtTime(p.g.gain.value, t);
+  p.g.gain.linearRampToValueAtTime(0, t + fade);
+  try { p.src.stop(t + fade + 0.05); } catch (e) {}
+  const b = $("c" + n);
+  b.classList.remove("play"); b.style.setProperty("--p", 0); b.setAttribute("aria-pressed", "false");
+}
+
+function start(n, key) {
+  const buf = buffers[key];
+  if (!buf) { load(key); return; }
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  src.loop = !!SOUNDS[key].loop;
+  const g = ctx.createGain();
+  src.connect(g); g.connect(master);
+  if (src.loop) { g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(1, ctx.currentTime + 1.5); }
+  src.start();
+  const p = { src, g, t0: ctx.currentTime, dur: buf.duration, loop: src.loop };
+  playing.set(n, p);
+  src.onended = () => { if (playing.get(n) === p) stop(n, 0); };
+  if (src.loop) setTimeout(() => { if (playing.get(n) === p) stop(n, 4); }, 5 * 60 * 1000);
+  const b = $("c" + n);
+  b.classList.add("play"); b.setAttribute("aria-pressed", "true");
+  done.add(n); store.set("done", [...done]);
+  const nxt = markNext();
+  if (nxt) $("c" + nxt[0]).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+  tick();
+}
+
+let wake = null;
+async function keepAwake() {
+  try { if ("wakeLock" in navigator && !wake && document.visibilityState === "visible") { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => { wake = null; }); } } catch (e) {}
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && store.get("awake", false)) keepAwake(); });
+
+let unlocked = false;
+function unlock() {
+  if (unlocked) return;
+  unlocked = true;
+  const b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource();
+  s.buffer = b; s.connect(ctx.destination); s.start();
+  store.set("awake", true);
+}
+
+const lastTap = {};
+$("list").addEventListener("click", e => {
+  const b = e.target.closest(".cue");
+  if (!b) return;
+  const n = +b.dataset.n, now = performance.now();
+  if (now - (lastTap[n] || 0) < 350) return;      // per ongeluk dubbel getikt
+  lastTap[n] = now;
+  unlock();
+  const go = () => { if (playing.has(n)) stop(n); else start(n, CUES.find(c => c[0] === n)[1]); };
+  if (ctx.state !== "running") ctx.resume().then(go, go); else go();
+  keepAwake();
+});
+$("stopall").addEventListener("click", () => { [...playing.keys()].forEach(n => stop(n, 0.8)); });
+$("reset").addEventListener("click", () => {
+  [...playing.keys()].forEach(n => stop(n, 0.3));
+  done = new Set(); store.set("done", []);
+  markNext();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+let raf = 0;
+function tick() {
+  if (raf) return;
+  const step = () => {
+    raf = 0;
+    playing.forEach((p, n) => {
+      const el = $("c" + n);
+      if (p.loop) { el.style.setProperty("--p", 1); return; }
+      el.style.setProperty("--p", Math.min(1, (ctx.currentTime - p.t0) / p.dur).toFixed(3));
+    });
+    if (playing.size) raf = requestAnimationFrame(step);
+  };
+  raf = requestAnimationFrame(step);
+}
+markNext();
+
+// Zonder internet: een service worker bewaart pagina en geluiden op de telefoon.
+const FILES = ["./", ...Object.values(SOUNDS).map(s => "./geluiden/" + s.f)];
+async function offlineCheck(tries = 40) {
+  const off = $("off");
+  try {
+    const hits = await Promise.all(FILES.map(f => caches.match(new URL(f, location.href).href, { ignoreSearch: true })));
+    const n = hits.filter(Boolean).length;
+    off.hidden = false;
+    if (n === FILES.length) { off.textContent = "✓ Klaar voor gebruik zonder internet"; off.classList.add("ok"); return; }
+    off.textContent = `Bewaren voor gebruik zonder internet… ${n} van ${FILES.length}`;
+  } catch (e) { return; }
+  if (tries > 0) setTimeout(() => offlineCheck(tries - 1), 1500);
+}
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  try {
+    navigator.serviceWorker.register("sw.js").then(() => offlineCheck(), () => {});
+  } catch (e) {}
+}
+}
+</script>
+</body>
+</html>
