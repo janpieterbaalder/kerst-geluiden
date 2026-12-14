@@ -1,6 +1,6 @@
 // Bewaart de pagina en alle geluiden op de telefoon, zodat het geluidenbord ook zonder internet werkt.
 // Verander VERSIE als er bestanden wijzigen; dan haalt de telefoon bij de volgende keer online alles opnieuw op.
-const VERSIE = "kerst-geluiden-v1";
+const VERSIE = "kerst-geluiden-v2";
 const FONT_CSS = "https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap";
 const BESTANDEN = [
   "./", "./index.html", "./manifest.webmanifest",
@@ -24,7 +24,7 @@ async function bewaarLettertype(cache) {
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(VERSIE);
-    await cache.addAll(BESTANDEN);
+    await cache.addAll(BESTANDEN.map(u => new Request(u, { cache: "reload" })));   // altijd vers van internet
     await bewaarLettertype(cache);
     await self.skipWaiting();
   })());
