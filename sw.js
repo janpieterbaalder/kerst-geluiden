@@ -1,6 +1,6 @@
 // Bewaart de pagina en alle geluiden op de telefoon, zodat het geluidenbord ook zonder internet werkt.
 // Verander VERSIE als er bestanden wijzigen; dan haalt de telefoon bij de volgende keer online alles opnieuw op.
-const VERSIE = "kerst-geluiden-v2";
+const VERSIE = "kerst-geluiden-v3";
 const FONT_CSS = "https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap";
 const BESTANDEN = [
   "./", "./index.html", "./manifest.webmanifest",
